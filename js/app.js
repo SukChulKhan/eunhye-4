@@ -169,7 +169,7 @@
         { id: "m1", order: 1, group: "임원", role: "회장", name: "", duty: "회무를 총괄합니다.", phone: "" },
         { id: "m2", order: 2, group: "임원", role: "부회장", name: "", duty: "회장을 돕고 사업을 살핍니다.", phone: "" },
         { id: "m3", order: 3, group: "임원", role: "총무", name: "", duty: "모임을 알리고 회의를 챙깁니다.", phone: "" },
-        { id: "m7", order: 4, group: "임원", role: "부총무", name: "", duty: "총무를 돕습니다.", phone: "" },
+        { id: "m7", order: 4, group: "임원", role: "협동총무", name: "", duty: "총무를 돕습니다.", phone: "" },
         { id: "m4", order: 5, group: "임원", role: "서기", name: "", duty: "회의와 활동 기록을 남깁니다.", phone: "" },
         { id: "m8", order: 6, group: "임원", role: "부서기", name: "", duty: "서기를 돕습니다.", phone: "" },
         { id: "m5", order: 7, group: "임원", role: "회계", name: "", duty: "회비와 지출을 장부에 적습니다.", phone: "" },
@@ -361,8 +361,14 @@
     const kept = data.members.filter((m) => String(m.role || "").trim() !== "찬양인도");
     if (kept.length !== data.members.length) changed = true;
     data.members = kept;
+    data.members.forEach((m) => {
+      if (String(m.role || "").trim() === "부총무") {
+        m.role = "협동총무";
+        changed = true;
+      }
+    });
     const deputies = [
-      { id: "m7", order: 4, group: "임원", role: "부총무", name: "", duty: "총무를 돕습니다.", phone: "" },
+      { id: "m7", order: 4, group: "임원", role: "협동총무", name: "", duty: "총무를 돕습니다.", phone: "" },
       { id: "m8", order: 6, group: "임원", role: "부서기", name: "", duty: "서기를 돕습니다.", phone: "" },
       { id: "m9", order: 8, group: "임원", role: "부회계", name: "", duty: "회계를 돕습니다.", phone: "" },
     ];
@@ -721,7 +727,7 @@
     const chair = memberByRole(officers, "회장");
     const vices = officers.filter((m) => String(m.role || "").trim() === "부회장");
     const vice = vices[0] || null;
-    const pairs = [["총무", "부총무"], ["서기", "부서기"], ["회계", "부회계"]];
+    const pairs = [["총무", "협동총무"], ["서기", "부서기"], ["회계", "부회계"]];
     const used = {};
     if (chair) used[chair.id] = true;
     if (vice) used[vice.id] = true;
